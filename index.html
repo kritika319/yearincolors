@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year in Colors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">
+                <span class="navbar-icon">📅</span>
+                <span class="navbar-title">Year in Colors</span>
+            </div>
+            <div class="navbar-links">
+                <a href="#" class="nav-link" id="navCalendar">Calendar</a>
+                <a href="#" class="nav-link" id="navNotes">Notes</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notes Page -->
+    <div class="notes-page" id="notesPage">
+        <div class="notes-content">
+            <h1 class="notes-title">📝 Your Notes</h1>
+            <p class="notes-subtitle">View all your daily notes</p>
+            <div id="notesList" class="notes-list"></div>
+        </div>
+    </div>
+
+    <!-- Main Calendar Page -->
+    <div class="main-page" id="mainPage">
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">Year in Colors</h1>
+                <p class="subtitle">Track your year, one day at a time</p>
+                
+                <!-- Year Progress -->
+                <div class="progress-section">
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <span class="stat-icon">✔</span>
+                            <span class="stat-label">Days Completed</span>
+                            <span class="stat-value" id="daysCompleted">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">⏳</span>
+                            <span class="stat-label">Days Remaining</span>
+                            <span class="stat-value" id="daysRemaining">365</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-icon">📊</span>
+                            <span class="stat-label">Year Progress</span>
+                            <span class="stat-value" id="yearProgress">0%</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Color Legend -->
+        <section class="color-legend">
+            <h2 class="section-title">Color Your Days</h2>
+            <div class="legend-grid">
+                <div class="legend-item" data-color="pink">
+                    <div class="legend-color pink"></div>
+                    <span class="legend-emoji">🌸</span>
+                    <span class="legend-label">Good / Happy</span>
+                </div>
+                <div class="legend-item" data-color="orange">
+                    <div class="legend-color orange"></div>
+                    <span class="legend-emoji">🍊</span>
+                    <span class="legend-label">Not-so-good</span>
+                </div>
+                <div class="legend-item" data-color="purple">
+                    <div class="legend-color purple"></div>
+                    <span class="legend-emoji">💜</span>
+                    <span class="legend-label">Productive</span>
+                </div>
+                <div class="legend-item" data-color="green">
+                    <div class="legend-color green"></div>
+                    <span class="legend-emoji">🌿</span>
+                    <span class="legend-label">Travel / Outdoor</span>
+                </div>
+                <div class="legend-item" data-color="blue">
+                    <div class="legend-color blue"></div>
+                    <span class="legend-emoji">💙</span>
+                    <span class="legend-label">Social / Connected</span>
+                </div>
+                <div class="legend-item" data-color="beige">
+                    <div class="legend-color beige"></div>
+                    <span class="legend-emoji">🌙</span>
+                    <span class="legend-label">Rest / Self-care</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Note Section -->
+        <section class="today-note-section">
+            <div class="today-note-card">
+                <h2 class="today-note-title">📝 Today's Note</h2>
+                <p class="today-note-subtitle" id="todayDateDisplay"></p>
+                <div class="today-note-input-container">
+                    <input type="text" id="todayNoteInput" maxlength="100" placeholder="Write your note for today..." class="today-note-input">
+                    <div class="today-note-char-count"><span id="todayCharCount">0</span>/100</div>
+                </div>
+                <button class="today-note-btn" id="saveTodayNote">Save Note</button>
+            </div>
+        </section>
+
+        <!-- Calendar Grid -->
+        <main class="calendar-container">
+            <div id="calendarGrid"></div>
+        </main>
+
+        <!-- Analytics Dashboard -->
+        <section class="analytics-section">
+            <h2 class="section-title">Your Year in Numbers</h2>
+            <div class="analytics-grid" id="analyticsGrid">
+                <!-- Analytics will be populated by JavaScript -->
+            </div>
+        </section>
+    </div>
+    </div>
+
+    <!-- Color Picker Modal -->
+    <div class="modal" id="colorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalDate"></h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="color-picker">
+                <div class="color-option" data-color="pink">
+                    <div class="color-circle pink"></div>
+                    <span>🌸 Good / Happy</span>
+                </div>
+                <div class="color-option" data-color="orange">
+                    <div class="color-circle orange"></div>
+                    <span>🍊 Not-so-good</span>
+                </div>
+                <div class="color-option" data-color="purple">
+                    <div class="color-circle purple"></div>
+                    <span>💜 Productive</span>
+                </div>
+                <div class="color-option" data-color="green">
+                    <div class="color-circle green"></div>
+                    <span>🌿 Travel / Outdoor</span>
+                </div>
+                <div class="color-option" data-color="blue">
+                    <div class="color-circle blue"></div>
+                    <span>💙 Social / Connected</span>
+                </div>
+                <div class="color-option" data-color="beige">
+                    <div class="color-circle beige"></div>
+                    <span>🌙 Rest / Self-care</span>
+                </div>
+                <div class="color-option" data-color="none">
+                    <div class="color-circle none"></div>
+                    <span>Clear</span>
+                </div>
+            </div>
+            <div class="reflection-input">
+                <label for="reflectionText">Daily Note (one line, max 100 characters)</label>
+                <input type="text" id="reflectionText" maxlength="100" placeholder="Write your note for this day...">
+                <div class="char-count"><span id="charCount">0</span>/100</div>
+            </div>
+            <div class="modal-actions">
+                <button class="view-day-btn" id="viewDayBtn">View Day Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day Detail Page -->
+    <div class="day-detail-page" id="dayDetailPage">
+        <div class="day-detail-content">
+            <button class="back-btn" id="backBtn">← Back to Calendar</button>
+            <div class="day-detail-header">
+                <h2 id="dayDetailDate"></h2>
+                <div class="day-detail-color" id="dayDetailColor"></div>
+            </div>
+            <div class="day-detail-note">
+                <h3>Your Note</h3>
+                <p id="dayDetailNote">No note written for this day.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
